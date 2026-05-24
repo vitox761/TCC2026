@@ -1,0 +1,183 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    {% include 'partials/head.html' %}
+    <link rel="stylesheet" type="text/css" href="{% static 'css/visualizacao_style.css' %}">
+    <title>Resumo do orçamento</title>
+</head>
+
+<body>
+    {% include 'partials/header.html' %}
+
+    <main class="conteudo">
+        <section class="conteudo-administrativo">
+            <h1 class="conteudo-administrativo-titulo">Resumo do orçamento</h1>
+
+            <div class="tabela-container">
+
+                <h2>Cliente</h2>
+
+                <p>
+                    <strong>Nome:</strong>
+                    {{ orcamento.nome }}
+                </p>
+
+                <p>
+                    <strong>Telefone:</strong>
+                    {{ orcamento.telefone }}
+                </p>
+
+                <hr>
+
+                <h2>Eletrodomesticos</h2>
+
+
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Eletrodoméstico</th>
+                                <th>Potência</th>
+                                <th>Consumo</th>
+                                <th>Quantidade</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in itens %}
+                            <tr>
+                                <td>{{ item.eletro.nome }}</td>
+                                <td>{{ item.eletro.potencia }}</td>
+                                <td>{{ item.eletro.consumo }}</td>                    
+                                <td>{{ item.qtd }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+
+                    <div class="paginacao">
+                        {% if itens.has_previous %}
+                        <a href="?page=1" class="pagina-link">&laquo; Primeira</a>
+                        <a href="?page={{ itens.previous_page_number }}" class="pagina-link">Anterior</a>
+                        {% endif %}
+
+
+                        {% if itens.has_next %}
+                        <a href="?page={{ itens.next_page_number }}" class="pagina-link">Próxima</a>
+                        <a href="?page={{ itens.paginator.num_pages }}" class="pagina-link">Última &raquo;</a>
+                        {% endif %}
+                    </div>
+
+                </div>
+                <h2>Totais</h2>
+
+                <p>
+                    <strong>Total de itens:</strong>
+                    {{ total_itens }}
+                </p>
+
+                <p>
+                    <strong>Total de consumo:</strong>
+                    {{ total_consumo }}
+                </p>
+
+
+                <h2>
+    Kits sugeridos
+</h2>
+
+<div class="kits-container">
+
+    {% if kit_abaixo %}
+
+    <div class="kit-card">
+
+        <h3>
+            Kit abaixo do consumo
+        </h3>
+
+        <p>
+            <strong>Nome:</strong>
+            {{ kit_abaixo.nome }}
+        </p>
+
+        <p>
+            <strong>Capacidade:</strong>
+            {{ kit_abaixo.capacidade }}
+        </p>
+
+        <p>
+            <strong>Preço:</strong>
+            R$ {{ kit_abaixo.preco }}
+        </p>
+
+    </div>
+
+    {% endif %}
+
+
+    {% if kit_ideal %}
+
+    <div class="kit-card">
+
+        <h3>
+            Kit recomendado
+        </h3>
+
+        <p>
+            <strong>Nome:</strong>
+            {{ kit_ideal.nome }}
+        </p>
+
+        <p>
+            <strong>Capacidade:</strong>
+            {{ kit_ideal.capacidade }}
+        </p>
+
+        <p>
+            <strong>Preço:</strong>
+            R$ {{ kit_ideal.preco }}
+        </p>
+
+    </div>
+
+    {% endif %}
+
+
+    {% if kit_maior %}
+
+    <div class="kit-card">
+
+        <h3>
+            Kit maior capacidade
+        </h3>
+
+        <p>
+            <strong>Nome:</strong>
+            {{ kit_maior.nome }}
+        </p>
+
+        <p>
+            <strong>Capacidade:</strong>
+            {{ kit_maior.capacidade }}
+        </p>
+
+        <p>
+            <strong>Preço:</strong>
+            R$ {{ kit_maior.preco }}
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+            </div>
+        </section>
+    </main>
+
+    {% include 'partials/footer.html' %}
+</body>
+
+</html>

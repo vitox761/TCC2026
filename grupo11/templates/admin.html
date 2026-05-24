@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    {% include 'partials/head.html' %}
+    <link rel="stylesheet" type="text/css" href="{% static 'css/admin_style.css' %}">
+    <title>Gestão adminstrativa</title>
+</head>
+
+<body>
+
+    {% include 'partials/header.html' %}
+
+    {% if user.is_authenticated %}
+    <main class="conteudo">
+        <section class="conteudo-administrativo">
+            <h1 class="conteudo-administrativo-titulo">Gestão adminstrativa</h1>
+            <p class="conteudo-administrativo-subtitulo">Acesso aos registros</p>
+
+            <div class="cards-container">
+                <div class="card">
+                    <h3 class="card-titulo">Eletrodomesticos</h3>
+                    <a href="{% url 'criar_eletrodomestico' %}" class="card-botao">Criar novo eletrodomestico</a>
+                    <a href="{% url 'visualizar_eletrodomestico' %}" class="card-botao">Acessar lista de eletrodomesticos</a>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-titulo">Kit Fotovoitalco</h3>
+                    <a href="{% url 'criar_kit' %}" class="card-botao">Criar novo kit</a>
+                    <a href="{% url 'visualizar_kit' %}" class="card-botao">Acessar lista de kits</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    {% else %}
+    <main class="conteudo">
+        <section class="conteudo-administrativo">
+            <p class="mensagem-erro">Usuário sem permissão para visualizar a página. Por favor, <a
+                    href="{% url 'login' %}" class="link-login">faça login</a>.</p>
+        </section>
+    </main>
+    {% endif %}
+
+    {% include 'partials/footer.html' %}
+
+</body>
+
+</html>

@@ -1,0 +1,34 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    {% include 'partials/head.html' %}
+    <link rel="stylesheet" type="text/css" href="{% static 'css/sucesso_style.css' %}">
+    <title>Sucesso!</title>
+</head>
+
+<body>
+
+    {% include 'partials/header.html' %}
+
+    <main class="mensagem">
+        <h1> Eletrodomestico criado com sucesso!</h1>
+        <button class="botao-voltar"><a href="{% url 'visualizar_eletrodomestico' %}" class="botao-voltar-link">
+                Voltar
+            </a>
+        </button>
+        {% csrf_token %}
+    </main>
+
+    <section class="imagem-sucesso">
+        <img src="{% static 'images/dog-pc.png' %}"
+            alt="Imagem indicando sucesso na criação. É um desenho de um cachorro laranjado usando um notebook cinza."
+            class="imagem-sucesso">
+    </section>
+
+    {% include 'partials/footer.html' %}
+
+</body>
+
+</html>

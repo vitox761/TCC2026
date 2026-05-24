@@ -1,0 +1,89 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    {% include 'partials/head.html' %}
+    <link rel="stylesheet" type="text/css" href="{% static 'css/visualizacao_style.css' %}">
+    <title>Gestão de Kits Fotovoltaicos</title>
+</head>
+
+<body>
+    {% include 'partials/header.html' %}
+
+    {% if user.is_authenticated %}
+    <main class="conteudo">
+        <section class="conteudo-administrativo">
+            <h1 class="conteudo-administrativo-titulo">Gestão de Kits Fotovoltaicos</h1>
+            <p class="conteudo-administrativo-subtitulo">Visualize, edite ou exclua Kits Fotovoltaicos cadastrados no sistema
+            </p>
+
+            <div class="tabela-container">
+                <div class="table-header">
+                    <a href="{% url 'criar_kit' %}" class="card-botao">Novo kit</a>
+                </div>
+
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Capacidade</th>
+                                <th>Preço</th>
+                                <th>Espaço</th>
+                                <th>Quantidade</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for kit in kits %}
+                            <tr>
+                                <td>{{ kit.nome }}</td>
+                                <td>{{ kit.capacidade }}</td>
+                                <td>{{ kit.preco }}</td>                    
+                                <td>{{ kit.espaco }}</td>
+                                <td>{{ kit.qtd }}</td>
+                                <td class="acoes">
+                                    <a href="{% url 'editar_kit' kit.id %}"
+                                        class="acao-btn editar">Editar</a>
+                                    <a href="{% url 'deletar_kit' kit.id %}"
+                                        class="acao-btn deletar">Apagar</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+
+                    <div class="paginacao">
+                        {% if kits.has_previous %}
+                        <a href="?page=1" class="pagina-link">&laquo; Primeira</a>
+                        <a href="?page={{ kits.previous_page_number }}" class="pagina-link">Anterior</a>
+                        {% endif %}
+
+                        <span class="pagina-atual">
+                            Página {{ kits.number }} de {{ kits.paginator.num_pages }}
+                        </span>
+
+                        {% if kits.has_next %}
+                        <a href="?page={{ kits.next_page_number }}" class="pagina-link">Próxima</a>
+                        <a href="?page={{ kits.paginator.num_pages }}" class="pagina-link">Última &raquo;</a>
+                        {% endif %}
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+    {% else %}
+    <main class="conteudo">
+        <section class="conteudo-administrativo">
+            <p class="mensagem-erro">Usuário sem permissão para visualizar a página. Por favor, <a
+                    href="{% url 'login' %}" class="link-login">faça login</a>.</p>
+        </section>
+    </main>
+    {% endif %}
+
+    {% include 'partials/footer.html' %}
+</body>
+
+</html>
